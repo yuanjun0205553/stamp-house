@@ -202,6 +202,12 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 .advban{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 14px;border:0;border-radius:18px;background:linear-gradient(135deg,#c94a5a,#e8798a);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(201,74,90,.28)}.advban[hidden]{display:none}
 .advban .advbi{font-size:30px}.advban .advbt{flex:1;display:flex;flex-direction:column;gap:2px}.advban b{font-size:15px}.advban small{font-size:12px;opacity:.92}.advban .advbg{font-size:24px;font-weight:700}
 .advban.go{animation:advbp 1.8s ease-in-out infinite}@keyframes advbp{0%,100%{box-shadow:0 6px 16px rgba(201,74,90,.28)}50%{box-shadow:0 0 0 4px rgba(255,214,120,.9),0 6px 20px rgba(201,74,90,.5)}}
+.advcard{padding:0;background:none;border:0;box-shadow:none;margin-bottom:14px}
+.advcard>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:13px 16px;border-radius:18px;background:linear-gradient(135deg,#c94a5a,#e8798a);color:#fff;box-shadow:0 6px 16px rgba(201,74,90,.28)}.advcard>summary::-webkit-details-marker{display:none}
+.advcard .advbi{font-size:30px}.advcard .advbt{flex:1;display:flex;flex-direction:column;gap:2px}.advcard .advbt b{font-size:16px}.advcard .advbt small{font-size:12px;opacity:.95}.advcard .advbg{font-size:24px;font-weight:700;transition:transform .2s}.advcard[open] .advbg{transform:rotate(90deg)}
+.advcard.go>summary{animation:advbp 1.8s ease-in-out infinite}@keyframes advbp{0%,100%{box-shadow:0 6px 16px rgba(201,74,90,.28)}50%{box-shadow:0 0 0 4px rgba(255,214,120,.9),0 6px 20px rgba(201,74,90,.5)}}
+.advcard[open]{background:linear-gradient(#fff,#fff8f0);border:1.5px solid #ecd6b0;border-radius:20px;padding-bottom:16px}.advcard[open]>summary{border-radius:18px 18px 8px 8px}.advcard>*:not(summary){margin-left:14px;margin-right:14px}
+.advrev .msg{margin-top:10px;padding:10px 12px;background:#fff;border:1px dashed #e3b9a0;border-radius:12px;font-size:14px;line-height:1.6;color:#6b3b22;text-align:left;white-space:pre-wrap}.advrev .msg:before{content:"💌 ";}
 </style>
 </head>
 <body>
@@ -217,9 +223,15 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <div class="sub" id="hint" style="margin:0"></div>
 <button class="invtop" id="invTop" data-goto="stock" hidden></button>
 </div>
-<button id="advBan" class="advban" hidden><span class="advbi">🎄</span><span class="advbt"><b id="advBanT"></b><small id="advBanS"></small></span><span class="advbg">›</span></button>
 <nav class="navtabs" role="tablist"><button class="nt on" data-pg="home" role="tab" aria-selected="true"><span>🐾</span>集點卡</button><button class="nt" data-pg="games" role="tab" aria-selected="false"><span>🎮</span>遊戲</button><button class="nt" data-pg="earn" role="tab" aria-selected="false"><span>💰</span>賺點</button><button class="nt" data-pg="stock" role="tab" aria-selected="false"><span>📈</span>股市</button><button class="nt" data-pg="gifts" role="tab" aria-selected="false"><span>🎁</span>禮物</button><button class="nt" data-pg="mine" role="tab" aria-selected="false"><span>🎫</span>禮物券<i class="bdg" id="mineBdg" hidden></i></button><button class="nt" id="navAdmin" data-pg="admin" role="tab" aria-selected="false" hidden><span>🔧</span>管理<i class="bdg" id="admBdg" hidden></i></button></nav>
 <div id="pg-home">
+<details class="card advcard" id="advBox"><summary><span class="advbi">🎄</span><span class="advbt"><b>聖誕倒數盲盒</b><small id="advSum"></small></span><span class="advbg">›</span></summary>
+<p class="sub">照日期一格一格開：12/1、12/8、12/15，聖誕節那週 12/19～12/24 每天一格，裡面是可以跟苑均換的禮物。12/25 是屋頂上最大的驚喜！</p>
+<div class="advinfo" id="advInfo"></div>
+<div class="advhouse"><svg class="advroof" viewBox="0 0 300 120" aria-hidden="false"><g data-adv="25" style="cursor:pointer" id="advRoof"><polygon points="8,116 150,10 292,116" fill="#d8b98a" stroke="#a98652" stroke-width="3" stroke-linejoin="round"/><polygon points="8,116 150,10 292,116" fill="none" stroke="#6b4a2b" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round" transform="translate(0 -5) scale(1 1)" opacity=".7"/><path d="M130 14c-14-10-26-10-26 0s14 10 26 0Zm40 0c14-10 26-10 26 0s-14 10-26 0Z" fill="#fff" stroke="#e4d9c6"/><circle cx="150" cy="13" r="5" fill="#fff" stroke="#e4d9c6"/><path d="M146 17l-9 22M154 17l9 22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text id="advRoofN" x="112" y="92" font-size="40" font-weight="900" fill="#8b6a2b" font-family="sans-serif" stroke="#fff" stroke-width=".8">25</text><g transform="translate(160 62)"><path d="M0 8C-22 -12 -6 -26 0 -12C6 -26 22 -12 0 8Z" fill="#6b3b22" stroke="#4a2814" stroke-width="1.5"/><path d="M-8 -4q4-4 8 0t8 0M-9 2q4-4 9 0t9 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g></svg>
+<div class="advgrid" id="advGrid"></div></div>
+<div id="advRev"></div>
+</details>
 <div class="card" id="annivCard" hidden><div class="big" id="annivBig"></div><div class="sub" id="annivSub" style="margin:0"></div></div>
 <div class="card" id="askCard"><h2>每日一問 💌</h2><p class="sub">每天可以問苑均一個問題（不一定要問），按送出她就會看到，回覆會出現在上面。</p>
 <textarea id="askText" rows="3" maxlength="100" placeholder="想問什麼都可以…"></textarea>
@@ -259,7 +271,7 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <select id="qzC" style="width:100%;margin-top:6px;padding:10px;border-radius:12px"><option value="0">正確答案：選項 1</option><option value="1">正確答案：選項 2</option><option value="2">正確答案：選項 3</option></select>
 <button class="p" id="qzAdd" style="width:100%;margin-top:8px">新增選擇題</button><button class="p" id="qzAddOpen" style="width:100%;margin-top:8px">只填上面題目 → 新增問答題（他自己打字）</button><div class="sub" id="qzMsg" style="min-height:16px"></div>
 <details style="margin-top:10px"><summary>看 / 刪全部題目（<span id="qzCount">0</span> 題）</summary><div id="qzList"></div></details><details style="margin-top:10px"><summary>他的答題紀錄（<span id="qlCount">0</span>）</summary><div id="qlList"></div></details></div>
-<div class="card" id="advAdm"><h2>聖誕倒數內容 🎄</h2><div class="sub" style="margin:0 0 8px">共 10 行：第 1～9 行依序是 12/1、12/8、12/15、12/19、12/20、12/21、12/22、12/23、12/24 的禮物，第 10 行是 12/25 屋頂大驚喜。可以放 emoji 開頭，他打開時你會收到通知。沒改過就用預設的。</div><textarea id="advTx" rows="10" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><button class="p" id="advSave" style="width:100%;margin-top:8px">儲存 5 個禮物</button><div class="sub" id="advSaveMsg" style="min-height:18px"></div></div>
+<div class="card" id="advAdm"><h2>聖誕倒數內容 🎄</h2><div class="sub" style="margin:0 0 8px">共 10 行：第 1～9 行依序是 12/1、12/8、12/15、12/19、12/20、12/21、12/22、12/23、12/24 的禮物，第 10 行是 12/25 屋頂大驚喜。可以放 emoji 開頭，他打開時你會收到通知。沒改過就用預設的。</div><textarea id="advTx" rows="10" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><div class="sub" style="margin:12px 0 8px"><b>想說的話</b>：同樣 10 行，對應上面每一格，他打開時會看到這段話（可以空白）。</div><textarea id="advMs" rows="10" maxlength="3000" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px" placeholder="第 1 行：12/1 想對他說的話…"></textarea><button class="p" id="advSave" style="width:100%;margin-top:8px">儲存 5 個禮物</button><div class="sub" id="advSaveMsg" style="min-height:18px"></div></div>
 <div class="card" id="nwAdm"><h2>發股市新聞 📰</h2><div class="sub" style="margin:0 0 8px">利多／利空會讓那檔股票接下來偏漲或偏跌（約 5%）。發出去不能刪，會永久保留。</div><select id="nwSt" style="width:100%;margin-bottom:8px"></select><input id="nwTx" maxlength="40" placeholder="新聞標題（最多 40 字）" style="width:100%;margin-bottom:8px"><textarea id="nwBd" maxlength="300" rows="3" placeholder="完整內文（選填，點進新聞才看得到，最多 300 字）" style="width:100%;margin-bottom:8px"></textarea><div class="inv-row"><button class="p" data-nw="1">利多 📈</button><button data-nw="-1">利空 📉</button><button data-nw="0">只是八卦</button></div><div class="sub" id="nwMsg" style="min-height:16px;margin:6px 0 0"></div></div>
 <div class="card" id="invAdm"><h2>他的投資帳戶 💹</h2><div class="sub" id="invAdmBody" style="margin:0">讀取中…</div></div>
 <div class="card" id="adminCards" hidden><h2>他的卡冊 🃏</h2><div id="adminCardsBody"></div><details style="margin-top:10px"><summary>進階設定（小心使用）</summary><div style="margin-top:8px">
@@ -284,7 +296,6 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <div class="tabs" role="tablist">
 <button class="tab on" data-t="gacha" role="tab" aria-selected="true">扭蛋</button>
 <button class="tab" data-t="fortune" role="tab" aria-selected="false">占卜</button>
-<button class="tab" data-t="adv" role="tab" aria-selected="false">聖誕盲盒</button>
 <button class="tab" data-t="tofu" role="tab" aria-selected="false">小吃店</button>
 <button class="tab" data-t="fish" role="tab" aria-selected="false">釣魚</button>
 <button class="tab" data-t="runner" role="tab" aria-selected="false">跳跳貓</button>
@@ -317,13 +328,6 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <button class="p" id="fortuneBtn" style="width:100%">請貓咪占卜</button>
 </section>
 
-<section class="panel" id="p-adv" hidden>
-<h3>聖誕倒數盲盒 🎄</h3><p class="sub">照日期一格一格開：12/1、12/8、12/15，聖誕節那週 12/19～12/24 每天一格，裡面是可以跟苑均換的禮物。12/25 是屋頂上最大的驚喜！</p>
-<div class="advinfo" id="advInfo"></div>
-<div class="advhouse"><svg class="advroof" viewBox="0 0 300 120" aria-hidden="false"><g data-adv="25" style="cursor:pointer" id="advRoof"><polygon points="8,116 150,10 292,116" fill="#d8b98a" stroke="#a98652" stroke-width="3" stroke-linejoin="round"/><polygon points="8,116 150,10 292,116" fill="none" stroke="#6b4a2b" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round" transform="translate(0 -5) scale(1 1)" opacity=".7"/><path d="M130 14c-14-10-26-10-26 0s14 10 26 0Zm40 0c14-10 26-10 26 0s-14 10-26 0Z" fill="#fff" stroke="#e4d9c6"/><circle cx="150" cy="13" r="5" fill="#fff" stroke="#e4d9c6"/><path d="M146 17l-9 22M154 17l9 22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><text id="advRoofN" x="112" y="92" font-size="40" font-weight="900" fill="#8b6a2b" font-family="sans-serif" stroke="#fff" stroke-width=".8">25</text><g transform="translate(160 62)"><path d="M0 8C-22 -12 -6 -26 0 -12C6 -26 22 -12 0 8Z" fill="#6b3b22" stroke="#4a2814" stroke-width="1.5"/><path d="M-8 -4q4-4 8 0t8 0M-9 2q4-4 9 0t9 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g></svg>
-<div class="advgrid" id="advGrid"></div></div>
-<div id="advRev"></div>
-</section>
 <section class="panel" id="p-tofu" hidden>
 <h3>貓咪小吃店 🏮</h3><p class="sub">開一間夜市小吃店！客人會點臭豆腐、蚵仔煎、滷味、珍珠奶茶，照他們的要求一步一步做。賺金幣買新菜單、裝飾店面。（不影響點數）</p>
 <div class="tfmodes" id="skTabs"><button class="on" data-m="front">🍢 小吃店</button><button data-m="work">🫙 霉豆腐工坊</button></div>
@@ -925,6 +929,7 @@ function advDay(){const t=new Date(Date.now()+8*36e5),m=t.getUTCMonth()+1,y=t.ge
 function advOpened(){try{return JSON.parse(localStorage.getItem('advopen')||'[]')}catch(e){return[]}}
 const advEmoji=t=>{const m=/^(\p{Extended_Pictographic}️?(?:‍\p{Extended_Pictographic}️?)*)/u.exec(t);return m?m[1]:'🎁'};
 const advText=t=>{const e=advEmoji(t);return t.startsWith(e)&&/^\p{Extended_Pictographic}/u.test(t)?t.slice(e.length).trim():t};
+function advMsg(){const a=Array.isArray(S.advm)?S.advm:[];return Array.from({length:10},(_,i)=>String(a[i]||'').trim())}
 const advDate=n=>n===25?25:ADV_U[n-1];
 const advPz=(n,list)=>n===25?list[9]:list[n-1];
 function advTile(n,cls,list,op,day){const isO=op.includes(n),can=advDate(n)<=day;const c=(isO?' open':'')+(!can?' lock':'')+(can&&!isO?' today':'');return '<button class="advt '+cls+c+'" data-adv="'+n+'" data-d="12/'+advDate(n)+' 解鎖" aria-label="第 '+n+' 格">'+(isO?'<small>12/'+advDate(n)+'</small>'+advEmoji(list[n-1]):'<span>'+(n)+'</span>')+'</button>'}
@@ -935,21 +940,20 @@ function renderAdv(){
   const d=new Date(Date.now()+8*36e5),days=Math.ceil((Date.UTC(2026,11,1)-Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()))/864e5);
   const ready=ADV_U.filter(x=>x<=day&&!op.includes(ADV_U.indexOf(x)+1)).length,nx=ADV_U.find(x=>x>day);
   $('advInfo').textContent=day===0?(days>0?'聖誕倒數 '+days+' 天後開始（12/1）':'聖誕倒數已結束'):day>=25?(op.includes(25)?'聖誕快樂！🎄':'聖誕節到了！去打開屋頂的大驚喜 🎅'):(ready>0?'有 '+ready+' 格可以打開！':'今天的都開過了')+(nx?'　下一格 12/'+nx:'　下一個是 12/25 屋頂');
-  const bn=$('advBan');if(bn){const fin=day>=25&&op.includes(25),show=day>0&&!fin;bn.hidden=!show;if(show){const go=day>=25?!op.includes(25):ready>0;bn.classList.toggle('go',go);$('advBanT').textContent=go?'聖誕倒數：有新的格子可以打開！':'聖誕倒數 🎄';$('advBanS').textContent=go?'點這裡去拆禮物':(nx?'下一格 12/'+nx+' 解鎖':'下一個是 12/25 屋頂')}}
-  if(admin&&$('advTx')&&document.activeElement!==$('advTx'))$('advTx').value=list.join('\n');
+  {const go=day>=25?!op.includes(25):ready>0&&day>0;$('advBox').classList.toggle('go',go);$('advSum').textContent=day===0?(days>0?days+' 天後開始':''):go?'有新的格子可以打開！點開來看':(nx?'下一格 12/'+nx+' 解鎖':'下一個是 12/25 屋頂')}
+  if(admin&&$('advTx')&&document.activeElement!==$('advTx'))$('advTx').value=list.join('\n');if($('advMs')&&document.activeElement!==$('advMs'))$('advMs').value=advMsg().join('\n');
 }
 document.addEventListener('click',e=>{
-  if(e.target.closest('#advBan')){const g=document.querySelector('.nt[data-pg="games"]'),a=document.querySelector('.tab[data-t="adv"]');g&&g.click();a&&a.click();window.scrollTo({top:0,behavior:'smooth'});return}
   const t=e.target.closest('[data-adv]');
-  if(t&&$('advGrid')&&$('advGrid').closest('section').contains(t)){const n=+t.dataset.adv,day=advDay(),list=advList();let op=advOpened();
+  if(t&&$('advGrid')&&$('advBox').contains(t)){const n=+t.dataset.adv,day=advDay(),list=advList();let op=advOpened();
     const box=(big,h,sm)=>'<div class="advrev"><div class="big">'+big+'</div><b>'+h+'</b>'+(sm||'')+'</div>';
     const nm=n===25?'屋頂 12/25':'12/'+advDate(n)+' 的格子';
     if(advDate(n)>day){$('advRev').innerHTML=box('🔒','還沒到喔','<small>要等到 12/'+advDate(n)+' 才能打開</small>');return}
-    const pz=advPz(n,list);
+    const pz=advPz(n,list),advM=k=>{const m=advMsg()[k===25?9:k-1];return m?'<div class="msg">'+esc(m)+'</div>':''};
     if(!op.includes(n)){op=[...op,n];try{localStorage.setItem('advopen',JSON.stringify(op))}catch(_){};sendAns('🎄 打開'+nm+'，可以來換禮物：'+pz.slice(0,60));
-      $('advRev').innerHTML=box(advEmoji(pz),nm,esc(advText(pz))+'<br><small>已通知苑均，找她換禮物吧 💌</small>');renderAdv();return}
-    $('advRev').innerHTML=box(advEmoji(pz),nm+'（已打開）',esc(advText(pz))+'<br><small>找苑均換禮物就可以囉</small>')}
-  if(e.target.id==='advSave'&&admin){const ls=$('advTx').value.split('\n').map(x=>x.trim().slice(0,60));while(ls.length<10)ls.push('');commit({adv:ls.slice(0,10)});$('advSaveMsg').textContent='已儲存 ✓'}
+      $('advRev').innerHTML=box(advEmoji(pz),nm,esc(advText(pz))+advM(n)+'<br><small>已通知苑均，找她換禮物吧 💌</small>');renderAdv();return}
+    $('advRev').innerHTML=box(advEmoji(pz),nm+'（已打開）',esc(advText(pz))+advM(n)+'<br><small>找苑均換禮物就可以囉</small>')}
+  if(e.target.id==='advSave'&&admin){const ls=$('advTx').value.split('\n').map(x=>x.trim().slice(0,60));while(ls.length<10)ls.push('');const ms=($('advMs').value||'').split('\n').map(x=>x.trim().slice(0,200));while(ms.length<10)ms.push('');commit({adv:ls.slice(0,10),advm:ms.slice(0,10)});$('advSaveMsg').textContent='已儲存 ✓'}
 });
 function gachaPending(){
   try{
@@ -1495,7 +1499,7 @@ onAuthStateChanged(auth,u=>{
 const _t0=0;const t=setTimeout(()=>{$('msg').textContent='暫時連不上，資料可能不是最新'},10000);
 onSnapshot(ref,s=>{
   clearTimeout(t);$('msg').textContent='';
-  if(s.exists()){const v=s.data();S={points:v.points||0,log:v.log||[],done:v.done||{},gifts:v.gifts||[],qa:v.qa||[],quiz:v.quiz||[],quizLog:v.quizLog||[],anniv:v.anniv||'2026-9-25',streak:v.streak||null,season:v.season||1,drawReset:v.drawReset||0}}
+  if(s.exists()){const v=s.data();S={points:v.points||0,log:v.log||[],done:v.done||{},gifts:v.gifts||[],qa:v.qa||[],quiz:v.quiz||[],quizLog:v.quizLog||[],anniv:v.anniv||'2026-9-25',streak:v.streak||null,season:v.season||1,drawReset:v.drawReset||0,adv:v.adv||[],advm:v.advm||[]}}
   window.seasonReady=true;
   render();processAns();if(!window.arcLoaded){window.arcLoaded=1;loadArc()}else trimArc();
 },()=>{clearTimeout(t);$('msg').textContent='讀取失敗，請檢查網路或 Firebase 設定'});
