@@ -441,7 +441,7 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <div class="card" id="simCard" data-ep="sim" hidden>
 <h2>模擬抽卡 🎰</h2>
 <p class="sub">每天可以抽 30 次，把卡冊集滿有大獎喔！</p>
-<div class="rates">機率：<b>5★ 0.4%</b>　<b>4★ 3.5%</b>　<b>3★ 16%</b>　<b>2★ 30%</b>　<b>1★ 50.1%</b><br><small>抽到第 90 次一定會出 5★（第 74 次起機率逐漸提高）</small></div>
+<div class="rates">機率：<b>5★ 0.8%</b>　<b>4★ 5%</b>　<b>3★ 18%</b>　<b>2★ 30%</b>　<b>1★ 46.2%</b><br><small>抽到第 80 次一定會出 5★（第 66 次起機率逐漸提高）</small></div>
 <div class="sub" id="simInfo" style="margin:0 0 8px"></div>
 <div class="grid" style="grid-template-columns:1fr 1fr"><button id="sim1">抽 1 次</button><button class="p" id="sim10">抽 10 次</button></div>
 <div class="sim-out one" id="simOut"></div>
@@ -1624,7 +1624,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   function info(){
     checkSeason();
     var L=left();$('sim1').disabled=L<1;$('sim10').disabled=L<10;$('sim1').style.opacity=L<1?'.45':'1';$('sim10').style.opacity=L<10?'.45':'1';
-    $('simInfo').textContent='今天還剩 '+L+' 抽（每天 '+DAILY+' 抽）　已抽 '+total+' 次　距離保底還有 '+(90-pity)+' 抽';
+    $('simInfo').textContent='今天還剩 '+L+' 抽（每天 '+DAILY+' 抽）　已抽 '+total+' 次　距離保底還有 '+Math.max(0,80-pity)+' 抽';
     var cnt={1:0,2:0,3:0,4:0,5:0},all=0;CARDS.forEach(function(c){if(own[c.id]){cnt[c.r]++;all++}});
     $('dexCnt').textContent='（'+all+'/'+CARDS.length+'）';
     if($('fullTxt')){
@@ -1637,10 +1637,10 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
       return k?card(c).replace('<div class="nm">','<span class="cnt">×'+k+'</span><div class="nm">'):'<div class="sc no"><div class="st">'+stars(c.r)+'</div><div style="height:50px;font-size:34px;line-height:50px;color:#c9a0b4">?</div><div class="nm">？？？</div></div>'}).join('');
   }
   $('dtabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=+b.dataset.r;info()}};
-  var RATE={5:0.004,4:0.035,3:0.16,2:0.30};
+  var RATE={5:0.008,4:0.05,3:0.18,2:0.30};
   function one(){
     pity++;total++;
-    var r,rate=pity<74?RATE[5]:Math.min(1,RATE[5]+(pity-73)*0.06);if(pity>=90)rate=1;
+    var r,rate=pity<66?RATE[5]:Math.min(1,RATE[5]+(pity-65)*0.06);if(pity>=80)rate=1;
     var x=Math.random();
     if(x<rate){r=5;pity=0}
     else{var y=Math.random();r=y<RATE[4]/(1-RATE[5])?4:(y<(RATE[4]+RATE[3])/(1-RATE[5])?3:(y<(RATE[4]+RATE[3]+RATE[2])/(1-RATE[5])?2:1))}
@@ -1813,7 +1813,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 (function(){
   var $=function(i){return document.getElementById(i)};
   function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-  var FISH=[['🐟','小魚',40,1],['🐠','熱帶魚',25,1],['🦐','小蝦',14,2],['🐡','河豚',8,2],['🦀','螃蟹',6,2],['🦑','魷魚',3.5,3],['🐙','章魚',2,3],['🐬','海豚',1,4],['🦈','鯊魚',.4,4],['🐳','鯨魚',.1,5]],MAX=5;
+  var FISH=[['🐟','小魚',36,1],['🐠','熱帶魚',25,1],['🦐','小蝦',14,2],['🐡','河豚',8,2],['🦀','螃蟹',6,2],['🦑','魷魚',5,3],['🐙','章魚',3,3],['🐬','海豚',2,4],['🦈','鯊魚',.8,4],['🐳','鯨魚',.2,5]],MAX=5;
   function load(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v||def}catch(e){return def}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function used(){var s=load('fishst',null);return s&&s.d===td()?s.n:0}
