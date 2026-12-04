@@ -222,6 +222,8 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 .petacc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.petacc button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}.petacc button.on{background:#e8798a;color:#fff;border-color:#e8798a}.petacc button:disabled{opacity:.45}
 .petadopt{display:flex;gap:10px;justify-content:center;margin:10px 0}.petadopt button{flex:1;max-width:150px;border:2px solid transparent;background:#fff;border-radius:18px;padding:6px;cursor:pointer;font:inherit}.petadopt button.on{border-color:#e8798a;background:#fff3f5}.petadopt svg{width:100%;height:auto}
 .pethall{display:flex;gap:10px;flex-wrap:wrap}.pethall div{width:84px;text-align:center;background:#fff6e8;border:1.5px solid #f0d2bb;border-radius:14px;padding:6px 4px 4px;font-size:12px}.pethall svg{width:100%;height:auto;display:block}.pethall b{display:block;color:#6b3b22}.petadopt button:disabled{opacity:.5}
+.sockarea{position:relative;height:170px;margin:4px 0}.sk{position:absolute;top:50px;width:28%;text-align:center;font-size:54px;line-height:1.1;cursor:pointer;transition:left .38s ease;user-select:none;-webkit-tap-highlight-color:transparent}.sk i{position:absolute;left:0;right:0;top:-34px;font-style:normal;font-size:38px;opacity:0;transition:opacity .2s}.sk i.show{opacity:1}.sk.shake{animation:skshk .4s}@keyframes skshk{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.cpads{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:4px 0 8px}.cpad{border:0;border-radius:14px;aspect-ratio:1/1.35;font-size:28px;color:#fff;cursor:pointer;opacity:.62;transition:opacity .08s,transform .08s;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(0,0,0,.15)}.cpad.on{opacity:1;transform:scale(1.08);box-shadow:0 0 0 3px #fff,0 0 16px 4px rgba(255,214,120,.9)}.cpad:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -385,13 +387,35 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 </div>
 <div id="pg-earn" hidden>
 <div class="card"><h2>賺點遊樂場 💰</h2><p class="sub" style="margin:0 0 8px">玩遊戲也能賺點數！</p>
-<div class="tabs" id="etabs" style="margin-bottom:0;padding-bottom:2px"><button class="etab on" data-e="whack">打地鼠</button><button class="etab" data-e="quiz">知識問答</button><button class="etab" data-e="merge">合成貓咪</button><button class="etab" data-e="bell">記憶鈴</button><button class="etab" data-e="sim">抽卡</button></div></div>
+<div class="tabs" id="etabs" style="margin-bottom:0;padding-bottom:2px"><button class="etab on" data-e="whack">打地鼠</button><button class="etab" data-e="quiz">知識問答</button><button class="etab" data-e="merge">合成貓咪</button><button class="etab" data-e="bell">記憶鈴</button><button class="etab" data-e="xmas">聖誕接禮物</button><button class="etab" data-e="sock">找襪子</button><button class="etab" data-e="carol">聖誕歌</button><button class="etab" data-e="sim">抽卡</button></div></div>
 <div class="card" id="earnCard" data-ep="whack">
 <h3 style="margin:4px 0">貓咪打地鼠 🔨</h3><p class="sub">30 秒內點冒出來的貓咪，越後面越快！點到貓咪 +1 分，小心炸彈 💣 會 -1 分。22 分以上 +5 點，35 分以上 +10 點。每天只能玩一次，要加油喔！</p>
 <div class="sub" id="whInfo" style="margin:0 0 8px;text-align:center">按開始～</div>
 <div class="holes" id="holes"></div>
 <button class="p" id="whStart" style="width:100%;margin-top:10px">開始（30 秒）</button>
 <div id="whClaim"></div>
+</div>
+<div class="card" id="sockCard" data-ep="sock" hidden>
+<h3 style="margin:4px 0">聖誕找襪子 🧦</h3><p class="sub">禮物會先出現在其中一隻襪子上面，然後襪子會換來換去。盯緊它，最後點出禮物在哪一隻！共 3 輪，每猜中一輪 +1 點，三輪全中再 +2 點。每天只能玩一次，12/25 前限定。</p>
+<div class="sub" id="skInfo" style="text-align:center;margin-bottom:4px">按開始～</div>
+<div class="sockarea" id="skArea"></div>
+<button class="p" id="skStart" style="width:100%;margin-top:10px">開始</button>
+<div id="skClaim"></div>
+</div>
+<div class="card" id="carolCard" data-ep="carol" hidden>
+<h3 style="margin:4px 0">聖誕歌記憶 🔔</h3><p class="sub">先聽一段「Jingle Bells」，再照順序按出來。每一輪多一個音，記住一輪 +1 點，最多 10 點。每天只能玩一次，12/25 前限定。</p>
+<div class="sub" id="crInfo" style="text-align:center;margin-bottom:6px"></div>
+<div class="cpads" id="crPads"></div>
+<div class="prizebox" id="crMsg" aria-live="polite" style="min-height:44px">按「開始」，先聽聖誕歌</div>
+<div class="inv-row"><button class="p" id="crStart" style="flex:1">開始</button><button id="crSnd" aria-label="聲音" style="padding:0 16px">🔊</button></div>
+<div id="crClaim"></div>
+</div>
+<div class="card" id="xmasCard" data-ep="xmas" hidden>
+<h3 style="margin:4px 0">聖誕接禮物 🎄</h3><p class="sub">30 秒內左右拖動貓咪，接住掉下來的禮物！🎁 +1　🎄 +2　⭐ +3　💣 −2。15 分 +3 點，25 分 +6 點，35 分 +10 點。每天只能玩一次，12/1～12/25 限定。</p>
+<div class="sub" id="xcInfo" style="margin:0 0 8px;text-align:center">按開始～</div>
+<canvas id="xcCv" style="display:block;margin:0 auto;border-radius:16px;touch-action:none;background:#2a3a78"></canvas>
+<button class="p" id="xcStart" style="width:100%;margin-top:10px">開始（30 秒）</button>
+<div id="xcClaim"></div>
 </div>
 <div class="card" id="bellCard" data-ep="bell" hidden>
 <h3 style="margin:4px 0">貓咪記憶鈴 🔔</h3><p class="sub">看鈴鐺亮起來的順序，等一下照順序按一次。一輪比一輪長！記住一輪 +1 點，每天只能玩一次，玩完就可以領點數。</p>
@@ -836,6 +860,9 @@ function rewardFor(n){
   let m;
   if(n.startsWith('🎮 知識問答｜')&&(m=/答對(\d+)題/.exec(n))){const k=Math.min(5,+m[1]);return k+(k===5?5:0)}
   if(n.startsWith('🎮 打地鼠｜')&&(m=/(\d+)分/.exec(n))){const sc=+m[1];return sc>=35?10:(sc>=22?5:0)}
+  if(n.startsWith('🎮 找襪子｜')&&(m=/(\d+)次/.exec(n))){const k=Math.min(3,+m[1]);return k+(k===3?2:0)}
+  if(n.startsWith('🎮 聖誕歌｜')&&(m=/(\d+)輪/.exec(n)))return Math.min(10,+m[1]);
+  if(n.startsWith('🎮 聖誕接禮物｜')&&(m=/(\d+)分/.exec(n))){const sc=+m[1];return sc>=35?10:sc>=25?6:sc>=15?3:0}
   if(n.startsWith('🎮 記憶鈴｜')&&(m=/(\d+)輪/.exec(n)))return +m[1];
   if(n.startsWith('🎮 合成貓咪｜')&&(m=/最大(\d+)/.exec(n))){const v=+m[1];return v>=512?10:v>=256?8:v>=128?5:v>=64?2:v>=32?1:0}
   if(n.startsWith('🎁 卡冊｜')&&(m=/集滿\s*(\d+)\s*張/.exec(n)))return CARD_MS[+m[1]]||0;
@@ -1938,6 +1965,140 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   setInterval(function(){var p=$('p-pet');if(ST&&p&&!p.hidden){tick();save();render()}},30000);
   document.addEventListener('click',function(e){if(e.target.closest('.tab[data-t="pet"]')){load();setTimeout(render,0)}});
   window.petState=function(){return ST};
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},cv=$('xcCv');if(!cv)return;var cx=cv.getContext('2d');
+  var W=320,H=368,run=false,t=30,score=0,final=-1,px=160,items=[],pops=[],spawn=0,last=0,el=0,raf=0,snow=[],i;
+  for(i=0;i<40;i++)snow.push({x:Math.random(),y:Math.random(),r:1+Math.random()*1.8});
+  function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function season(){var t=new Date(Date.now()+8*36e5);return t.getUTCMonth()===11&&t.getUTCDate()<=25}
+  function played(){try{return localStorage.getItem('xcplay')===td()}catch(e){return false}}
+  function size(){var cs=getComputedStyle(cv.parentNode),w=Math.min(360,(cv.parentNode.clientWidth||360)-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0));if(w<200)w=300;W=w;H=Math.round(w*1.15);var d=window.devicePixelRatio||1;cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);if(px>W)px=W/2}
+  function info(){$('xcInfo').textContent=run?'剩 '+Math.max(0,Math.ceil(t))+' 秒　得分 '+score:(final>=0?'今天得了 '+final+' 分':'按開始～')}
+  function need(f){return f>=35?10:f>=25?6:f>=15?3:0}
+  function claimUI(){var box=$('xcClaim');if(final<0||run){box.innerHTML='';return}
+    var name='🎮 聖誕接禮物｜'+final+'分',n=need(final);
+    if(!n){box.innerHTML='<div class="sub" style="margin-top:8px">差一點～15 分以上才有獎勵</div>';return}
+    var st=window.rewardState?window.rewardState(name):'ok';
+    box.innerHTML=st==='done'?'<div class="sub" style="margin-top:8px">今天已經領過了 ✓</div>':st==='pend'?'<div class="sub" style="margin-top:8px">已送出，等苑均確認 ⏳</div>':'<button class="p" style="width:100%;margin-top:10px" data-claim="'+name+'">領獎 +'+n+' 點</button>'}
+  function lockBtn(){var b=$('xcStart');if(!season()){b.disabled=true;b.textContent='聖誕限定，12/1～12/25 🎄'}else if(played()){b.disabled=true;b.textContent='今天玩過了，明天再來 🌙'}else{b.disabled=false;b.textContent='開始（30 秒）'}}
+  function draw(){
+    var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b2a63');g.addColorStop(1,'#46569c');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+    cx.fillStyle='rgba(255,255,255,.85)';snow.forEach(function(s){cx.beginPath();cx.arc(s.x*W,(s.y*H+el*18*s.r)%H,s.r,0,6.3);cx.fill()});
+    cx.fillStyle='#f4f1ff';cx.beginPath();cx.ellipse(W/2,H+8,W*.7,38,0,0,6.3);cx.fill();
+    cx.textAlign='center';cx.textBaseline='middle';cx.font='30px sans-serif';
+    items.forEach(function(it){cx.fillText(it.e,it.x,it.y)});
+    cx.font='46px sans-serif';cx.fillText('🐱',px,H-34);cx.font='24px sans-serif';cx.fillText('🎅',px,H-62);
+    cx.font='bold 18px sans-serif';pops.forEach(function(p){cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,p.l);cx.fillText(p.s,p.x,p.y);cx.globalAlpha=1})}
+  function loop(ts){
+    if(!run)return;if(!last)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;t-=dt;el+=dt;spawn-=dt;var k=H/368;
+    if(spawn<=0){spawn=Math.max(.3,.72-el*.014);var r=Math.random(),it;
+      if(r<.6)it={e:'🎁',v:1};else if(r<.72)it={e:'🎄',v:2};else if(r<.8)it={e:'⭐',v:3};else it={e:'💣',v:-2};
+      it.x=24+Math.random()*(W-48);it.y=-20;it.s=(120+el*6+Math.random()*50)*k;items.push(it)}
+    items.forEach(function(it){it.y+=it.s*dt});
+    items=items.filter(function(it){
+      if(it.y>H-60&&it.y<H-8&&Math.abs(it.x-px)<34){score=Math.max(0,score+it.v);pops.push({x:it.x,y:it.y-10,s:(it.v>0?'+':'')+it.v,c:it.v>0?'#ffe27a':'#ff8f8f',l:1});return false}
+      return it.y<H+30});
+    pops.forEach(function(p){p.y-=30*dt;p.l-=dt*1.4});pops=pops.filter(function(p){return p.l>0});
+    info();draw();
+    if(t<=0){run=false;final=score;try{localStorage.setItem('xcscore',JSON.stringify({d:td(),s:final}))}catch(e){}info();lockBtn();claimUI();draw();return}
+    raf=requestAnimationFrame(loop)}
+  function setX(e){var r=cv.getBoundingClientRect();px=Math.max(24,Math.min(W-24,(e.clientX-r.left)*(W/r.width)));if(!run)draw()}
+  cv.addEventListener('pointerdown',function(e){setX(e)});cv.addEventListener('pointermove',setX);
+  document.addEventListener('keydown',function(e){if(!run)return;if(e.key==='ArrowLeft')px=Math.max(24,px-26);if(e.key==='ArrowRight')px=Math.min(W-24,px+26)});
+  $('xcStart').addEventListener('click',function(){
+    if(run||played()||!season())return;size();score=0;t=30;el=0;spawn=.3;items=[];pops=[];last=0;final=-1;px=W/2;run=true;
+    try{localStorage.setItem('xcplay',td())}catch(e){}
+    $('xcStart').disabled=true;$('xcStart').textContent='接禮物中…';claimUI();raf=requestAnimationFrame(loop)});
+  document.querySelector('.etab[data-e="xmas"]').addEventListener('click',function(){setTimeout(function(){size();draw();lockBtn()},0)});
+  try{var sv=JSON.parse(localStorage.getItem('xcscore')||'null');if(sv&&sv.d===td())final=sv.s}catch(e){}
+  lockBtn();info();claimUI();
+  var _wr=window.whackRefresh;window.whackRefresh=function(){if(_wr)_wr();claimUI()};
+  window.xcState=function(){return {run:run,score:score,final:final,items:items.length}};
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function season(){var t=new Date(Date.now()+8*36e5);return t.getUTCMonth()===11&&t.getUTCDate()<=25}
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function claimBox(box,name,n,final,run){
+    if(final<0||run){box.innerHTML='';return}
+    if(!n){box.innerHTML='<div class="sub" style="margin-top:8px">這次沒有獎勵，明天再來 🌙</div>';return}
+    var st=window.rewardState?window.rewardState(name):'ok';
+    box.innerHTML=st==='done'?'<div class="sub" style="margin-top:8px">今天已經領過了 ✓</div>':st==='pend'?'<div class="sub" style="margin-top:8px">已送出，等苑均確認 ⏳</div>':'<button class="p" style="width:100%;margin-top:10px" data-claim="'+name+'">領獎 +'+n+' 點</button>'}
+  /* ===== 找襪子 ===== */
+  (function(){
+    var area=$('skArea');if(!area)return;
+    var run=false,round=0,hits=0,final=-1,target=0,slot=[0,1,2],can=false,socks=[],tm=[];
+    function played(){return get('skplay')===td()}
+    function pts(k){return k+(k===3?2:0)}
+    function pos(i){return (3+slot[i]*34.5)+'%'}
+    function build(){area.innerHTML='';socks=[];for(var i=0;i<3;i++){var d=document.createElement('div');d.className='sk';d.dataset.i=i;d.innerHTML='<i>🎁</i>🧦';d.style.left=pos(i);area.appendChild(d);socks.push(d)}}
+    function lockBtn(){var b=$('skStart');if(!season()){b.disabled=true;b.textContent='聖誕限定，12/1～12/25 🎄'}else if(played()&&!run){b.disabled=true;b.textContent='今天玩過了，明天再來 🌙'}else if(!run){b.disabled=false;b.textContent='開始'}}
+    function claimUI(){claimBox($('skClaim'),'🎮 找襪子｜'+final+'次',pts(final),final,run)}
+    function later(f,ms){tm.push(setTimeout(f,ms))}
+    function startRound(){
+      round++;can=false;slot=[0,1,2];socks.forEach(function(d,i){d.style.left=pos(i);d.classList.remove('shake');d.firstChild.classList.remove('show')});
+      target=Math.floor(Math.random()*3);$('skInfo').textContent='第 '+round+' / 3 輪　猜中 '+hits+'　看好禮物在哪！';
+      socks[target].firstChild.classList.add('show');
+      later(function(){socks[target].firstChild.classList.remove('show');$('skInfo').textContent='第 '+round+' / 3 輪　盯緊～';shuffle(5+round*2,Math.max(230,470-round*90))},1300)}
+    function shuffle(n,gap){
+      if(n<=0){can=true;$('skInfo').textContent='第 '+round+' / 3 輪　禮物在哪一隻？';return}
+      var a=Math.floor(Math.random()*3),b=(a+1+Math.floor(Math.random()*2))%3,sa=slot[a];slot[a]=slot[b];slot[b]=sa;
+      socks[a].style.left=pos(a);socks[b].style.left=pos(b);later(function(){shuffle(n-1,gap)},gap)}
+    function finish(){run=false;final=hits;put('skscore',JSON.stringify({d:td(),s:final}));$('skInfo').textContent='今天猜中 '+final+' / 3 '+(final===3?'🎉':'💕');lockBtn();claimUI()}
+    area.addEventListener('click',function(e){
+      var d=e.target.closest('.sk');if(!d||!can||!run)return;can=false;var i=+d.dataset.i;
+      socks[target].firstChild.classList.add('show');
+      if(i===target){hits++;$('skInfo').textContent='猜中了！🎉 +1'}else{d.classList.add('shake');$('skInfo').textContent='哎呀，在這裡～'}
+      later(function(){if(round>=3)finish();else startRound()},1400)});
+    $('skStart').addEventListener('click',function(){
+      if(run||played()||!season())return;put('skplay',td());run=true;round=0;hits=0;final=-1;tm.forEach(clearTimeout);tm=[];
+      $('skStart').disabled=true;$('skStart').textContent='進行中…';claimUI();build();startRound()});
+    build();
+    try{var sv=JSON.parse(get('skscore')||'null');if(sv&&sv.d===td()){final=sv.s;$('skInfo').textContent='今天猜中 '+final+' / 3'}}catch(e){}
+    lockBtn();claimUI();
+    var _wr=window.whackRefresh;window.whackRefresh=function(){if(_wr)_wr();claimUI()};
+    window.skState=function(){return {run:run,round:round,hits:hits,final:final,can:can,target:target}};
+    window.skTap=function(i){var d=socks[i];if(d)d.click()};
+  })();
+  /* ===== 聖誕歌記憶 ===== */
+  (function(){
+    var pads=$('crPads');if(!pads)return;
+    var MEL=[2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,2,1,1,2,1,4],FQ=[523.25,587.33,659.25,698.46,783.99],IC=['🎄','🎁','⭐','🔔','❄️'],CL=['#d9534f','#4aa96c','#e0a21a','#4a7bd0','#d36ea8'];
+    var run=false,round=0,seq=[],idx=0,can=false,final=-1,snd=true,ac=null,tm=[];
+    pads.innerHTML=IC.map(function(ic,i){return '<button class="cpad" data-n="'+i+'" style="background:'+CL[i]+'" aria-label="音'+(i+1)+'" disabled>'+ic+'</button>'}).join('');
+    function played(){return get('crplay')===td()}
+    function tone(n){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=FQ[n];g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.35,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.4);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.42)}catch(e){}}
+    function lit(n){var b=pads.children[n];b.classList.add('on');tone(n);setTimeout(function(){b.classList.remove('on')},280)}
+    function setCan(v){can=v;Array.prototype.forEach.call(pads.children,function(b){b.disabled=!v})}
+    function later(f,ms){tm.push(setTimeout(f,ms))}
+    function msg(t){$('crMsg').textContent=t}
+    function info(){$('crInfo').textContent=run?'第 '+round+' 輪':(final>=0?'今天記住了 '+final+' 輪':'')}
+    function claimUI(){claimBox($('crClaim'),'🎮 聖誕歌｜'+final+'輪',Math.min(10,final),final,run)}
+    function lockBtn(){var b=$('crStart');if(!season()){b.disabled=true;b.textContent='聖誕限定，12/1～12/25 🎄'}else if(played()&&!run){b.disabled=true;b.textContent='今天玩過了，明天再來 🌙'}else if(!run){b.disabled=false;b.textContent='開始'}}
+    function play(){setCan(false);seq=MEL.slice(0,round+2);msg('先聽～');info();seq.forEach(function(n,i){later(function(){lit(n)},700+i*460)});later(function(){idx=0;msg('換你了！照順序按');setCan(true)},700+seq.length*460+200)}
+    function over(ok){run=false;setCan(false);final=ok;put('crscore',JSON.stringify({d:td(),s:final}));msg(final>=10?'整首都記住了！🎉':'記住了 '+final+' 輪，好棒 💕');info();lockBtn();claimUI()}
+    pads.addEventListener('click',function(e){
+      var b=e.target.closest('.cpad');if(!b||!can||!run)return;var n=+b.dataset.n;lit(n);
+      if(n!==seq[idx]){over(round-1);return}
+      idx++;if(idx>=seq.length){setCan(false);if(round>=10){over(10);return}msg('答對了！下一輪 🎶');round++;later(play,900)}});
+    $('crStart').addEventListener('click',function(){
+      if(run||played()||!season())return;put('crplay',td());run=true;round=1;final=-1;tm.forEach(clearTimeout);tm=[];
+      $('crStart').disabled=true;$('crStart').textContent='進行中…';claimUI();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}play()});
+    $('crSnd').addEventListener('click',function(){snd=!snd;this.textContent=snd?'🔊':'🔇'});
+    try{var sv=JSON.parse(get('crscore')||'null');if(sv&&sv.d===td()){final=sv.s;msg('今天記住了 '+final+' 輪')}}catch(e){}
+    lockBtn();info();claimUI();
+    var _wr=window.whackRefresh;window.whackRefresh=function(){if(_wr)_wr();claimUI()};
+    window.crState=function(){return {run:run,round:round,seq:seq.slice(),idx:idx,can:can,final:final}};
+  })();
+  /* ===== 12/25 後把聖誕遊戲收起來 ===== */
+  if(!season()){['xmas','sock','carol'].forEach(function(k){var b=document.querySelector('.etab[data-e="'+k+'"]');if(b)b.hidden=true;var c=document.querySelector('[data-ep="'+k+'"]');if(c)c.hidden=true})}
 })();
 </script>
 </body>
