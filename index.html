@@ -270,6 +270,7 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <input id="qzA0" maxlength="30" placeholder="選項 1" style="margin-top:6px"><input id="qzA1" maxlength="30" placeholder="選項 2" style="margin-top:6px"><input id="qzA2" maxlength="30" placeholder="選項 3" style="margin-top:6px">
 <select id="qzC" style="width:100%;margin-top:6px;padding:10px;border-radius:12px"><option value="0">正確答案：選項 1</option><option value="1">正確答案：選項 2</option><option value="2">正確答案：選項 3</option></select>
 <button class="p" id="qzAdd" style="width:100%;margin-top:8px">新增選擇題</button><button class="p" id="qzAddOpen" style="width:100%;margin-top:8px">只填上面題目 → 新增問答題（他自己打字）</button><div class="sub" id="qzMsg" style="min-height:16px"></div>
+<button id="qzResetBtn" style="width:100%;margin-top:10px">讓他今天重新玩知識問答</button><div class="sub" id="qzResetMsg" style="min-height:18px"></div>
 <details style="margin-top:10px"><summary>看 / 刪全部題目（<span id="qzCount">0</span> 題）</summary><div id="qzList"></div></details><details style="margin-top:10px"><summary>他的答題紀錄（<span id="qlCount">0</span>）</summary><div id="qlList"></div></details></div>
 <div class="card" id="advAdm"><h2>聖誕倒數內容 🎄</h2><div class="sub" style="margin:0 0 8px">共 10 行：第 1～8 行依序是 12/1、12/8、12/15、12/20、12/21、12/22、12/23、12/24 的禮物，第 9 行是屋頂 12/25，第 10 行是右下角 12/25 那格。</div><textarea id="advTx" rows="10" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><div class="sub" style="margin:12px 0 8px"><b>最上面的開場白</b></div><textarea id="advIn" rows="4" maxlength="400" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><div class="sub" style="margin:12px 0 8px"><b>想說的話</b>：共 10 段，段與段之間空一行（段落裡面可以換行）。對應上面每一格，他打開時會看到。</div><textarea id="advMs" rows="14" maxlength="4000" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px" placeholder="第 1 行：12/1 想對他說的話…"></textarea><button class="p" id="advSave" style="width:100%;margin-top:8px">儲存 5 個禮物</button><div class="sub" id="advSaveMsg" style="min-height:18px"></div></div>
 <div class="card" id="nwAdm"><h2>發股市新聞 📰</h2><div class="sub" style="margin:0 0 8px">利多／利空會讓那檔股票接下來偏漲或偏跌（約 5%）。發出去不能刪，會永久保留。</div><select id="nwSt" style="width:100%;margin-bottom:8px"></select><input id="nwTx" maxlength="40" placeholder="新聞標題（最多 40 字）" style="width:100%;margin-bottom:8px"><textarea id="nwBd" maxlength="300" rows="3" placeholder="完整內文（選填，點進新聞才看得到，最多 300 字）" style="width:100%;margin-bottom:8px"></textarea><div class="inv-row"><button class="p" data-nw="1">利多 📈</button><button data-nw="-1">利空 📉</button><button data-nw="0">只是八卦</button></div><div class="sub" id="nwMsg" style="min-height:16px;margin:6px 0 0"></div></div>
@@ -865,6 +866,9 @@ function claimBtn(name,label){
 const qpts=ok=>{ok=Math.min(5,ok);return ok+(ok===5?5:0)};
 function renderQuiz(){
   const box=$('quizBox');if(!box)return;
+  {const rs=S.qzReset||0;try{if(rs&&+localStorage.getItem('qzrs')!==rs){localStorage.setItem('qzrs',String(rs));['qzplay','qzscore','qzrun'].forEach(k=>localStorage.removeItem(k));QZ=null}
+    if(!QZ){const r=JSON.parse(localStorage.getItem('qzrun')||'null');if(r&&r.d===today()&&r.q&&r.q.run)QZ=r.q}
+    if(QZ&&QZ.run)localStorage.setItem('qzrun',JSON.stringify({d:today(),q:QZ}));else if(QZ&&QZ.fin)localStorage.removeItem('qzrun')}catch(e){}}
   const qs=S.quiz||[];
   if(QZ&&QZ.run){
     const q=QZ.qs[QZ.i];
@@ -1001,6 +1005,7 @@ document.addEventListener('click',e=>{
     const n=Math.round(+$('seasonIn').value);if(!(n>=1&&n<=99))return;
     if(!confirm('要改成第 '+n+' 個卡包嗎？'))return;
     commit({season:n});CD=null;renderAdminCards();return}
+  if(e.target.id==='qzResetBtn'){if(!admin)return;if(!confirm('要讓他今天重新玩知識問答嗎？'))return;commit({qzReset:Date.now()});$('qzResetMsg').textContent='已重設 ✓ 他重新開啟 app 就可以再玩';return}
   if(e.target.id==='drawReset'){
     if(!confirm('要讓他今天重新抽嗎？他的今日抽數會歸零。'))return;
     commit({drawReset:Date.now()});$('simMsg')&&0;return}
@@ -1504,7 +1509,7 @@ onAuthStateChanged(auth,u=>{
 const _t0=0;const t=setTimeout(()=>{$('msg').textContent='暫時連不上，資料可能不是最新'},10000);
 onSnapshot(ref,s=>{
   clearTimeout(t);$('msg').textContent='';
-  if(s.exists()){const v=s.data();S={points:v.points||0,log:v.log||[],done:v.done||{},gifts:v.gifts||[],qa:v.qa||[],quiz:v.quiz||[],quizLog:v.quizLog||[],anniv:v.anniv||'2026-9-25',streak:v.streak||null,season:v.season||1,drawReset:v.drawReset||0,adv:v.adv||[],advm:v.advm||[],advi:v.advi||''}}
+  if(s.exists()){const v=s.data();S={points:v.points||0,log:v.log||[],done:v.done||{},gifts:v.gifts||[],qa:v.qa||[],quiz:v.quiz||[],quizLog:v.quizLog||[],anniv:v.anniv||'2026-9-25',streak:v.streak||null,season:v.season||1,drawReset:v.drawReset||0,qzReset:v.qzReset||0,adv:v.adv||[],advm:v.advm||[],advi:v.advi||''}}
   window.seasonReady=true;
   render();processAns();if(!window.arcLoaded){window.arcLoaded=1;loadArc()}else trimArc();
 },()=>{clearTimeout(t);$('msg').textContent='讀取失敗，請檢查網路或 Firebase 設定'});
