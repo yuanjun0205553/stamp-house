@@ -936,7 +936,7 @@ const advIntro=()=>String(S.advi||'').trim()||ADV_INTRO;
 const advDate=n=>n>=25?25:ADV_U[n-1];
 const advIdx=n=>n===25?8:n===26?9:n-1;
 const advPz=(n,list)=>list[advIdx(n)];
-function advTile(n,cls,list,op,day){const isO=op.includes(n),can=advDate(n)<=day;const c=(isO?' open':'')+(!can?' lock':'')+(can&&!isO?' today':'');return '<button class="advt '+cls+c+'" data-adv="'+n+'" data-d="12/'+advDate(n)+' 解鎖" aria-label="第 '+n+' 格">'+(isO?'<small>12/'+advDate(n)+'</small>'+advEmoji(advPz(n,list)):'<span>'+(n)+'</span>')+'</button>'}
+function advTile(n,cls,list,op,day){const isO=op.includes(n),can=advDate(n)<=day;const c=(isO?' open':'')+(!can?' lock':'')+(can&&!isO?' today':'');return '<button class="advt '+cls+c+'" data-adv="'+n+'" data-d="12/'+advDate(n)+' 解鎖" aria-label="第 '+n+' 格">'+(isO?'<small>12/'+advDate(n)+'</small>'+advEmoji(advPz(n,list)):'<span>'+(n===26?9:n)+'</span>')+'</button>'}
 function renderAdv(){
   const g=$('advGrid');if(!g)return;const list=advList(),op=advOpened(),day=advDay();
   if($('advIntro'))$('advIntro').textContent=advIntro();
