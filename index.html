@@ -249,10 +249,6 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 </details>
 <div class="card" id="moodCard" hidden></div>
 <div class="card" id="annivCard" hidden><div class="big" id="annivBig"></div><div class="sub" id="annivSub" style="margin:0"></div></div>
-<div class="card" id="askCard"><h2>每日一問 💌</h2><p class="sub">每天可以問苑均一個問題（不一定要問），按送出她就會看到，回覆會出現在上面。</p>
-<textarea id="askText" rows="3" maxlength="100" placeholder="想問什麼都可以…"></textarea>
-<button class="p" id="askBtn" style="width:100%">送出給苑均</button>
-<div class="sub" id="askMsg" style="min-height:18px;margin-top:8px"></div></div>
 <div class="card" id="qaCard" hidden><h2>苑均的回覆 💌</h2><div id="qaList"></div><details id="qaMore" style="margin-top:8px" hidden><summary>看更早的回覆（<span id="qaN">0</span>）</summary><div id="qaOld"></div></details></div>
 <div class="card">
 <h2 id="taskTitle">任務清單</h2>
@@ -288,7 +284,7 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <button class="p" id="qzAdd" style="width:100%;margin-top:8px">新增選擇題</button><button class="p" id="qzAddOpen" style="width:100%;margin-top:8px">只填上面題目 → 新增問答題（他自己打字）</button><div class="sub" id="qzMsg" style="min-height:16px"></div>
 <button id="qzResetBtn" style="width:100%;margin-top:10px">讓他今天重新玩知識問答</button><div class="sub" id="qzResetMsg" style="min-height:18px"></div>
 <details style="margin-top:10px"><summary>看 / 刪全部題目（<span id="qzCount">0</span> 題）</summary><div id="qzList"></div></details><details style="margin-top:10px"><summary>他的答題紀錄（<span id="qlCount">0</span>）</summary><div id="qlList"></div></details></div>
-<div class="card" id="advAdm"><h2>聖誕倒數內容 🎄</h2><div class="sub" style="margin:0 0 8px">共 10 行：第 1～8 行依序是 12/1、12/8、12/15、12/20、12/21、12/22、12/23、12/24 的禮物，第 9 行是屋頂 12/25，第 10 行是右下角 12/25 那格。</div><textarea id="advTx" rows="10" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><div class="sub" style="margin:12px 0 8px"><b>最上面的開場白</b></div><textarea id="advIn" rows="4" maxlength="400" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><div class="sub" style="margin:12px 0 8px"><b>想說的話</b>：共 10 段，段與段之間空一行（段落裡面可以換行）。對應上面每一格，他打開時會看到。</div><textarea id="advMs" rows="14" maxlength="4000" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px" placeholder="第 1 行：12/1 想對他說的話…"></textarea><button class="p" id="advSave" style="width:100%;margin-top:8px">儲存 5 個禮物</button><div class="sub" id="advSaveMsg" style="min-height:18px"></div></div>
+<div class="card" id="advAdm"><h2>聖誕倒數內容 🎄</h2><div class="sub" style="margin:0 0 8px">共 10 行：第 1～8 行依序是 12/1、12/8、12/14、12/20、12/21、12/22、12/23、12/24 的禮物，第 9 行是屋頂 12/25，第 10 行是右下角 12/25 那格。</div><textarea id="advTx" rows="10" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><div class="sub" style="margin:12px 0 8px"><b>最上面的開場白</b></div><textarea id="advIn" rows="4" maxlength="400" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px"></textarea><div class="sub" style="margin:12px 0 8px"><b>想說的話</b>：共 10 段，段與段之間空一行（段落裡面可以換行）。對應上面每一格，他打開時會看到。</div><textarea id="advMs" rows="14" maxlength="4000" style="width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:14px" placeholder="第 1 行：12/1 想對他說的話…"></textarea><button class="p" id="advSave" style="width:100%;margin-top:8px">儲存 5 個禮物</button><div class="sub" id="advSaveMsg" style="min-height:18px"></div></div>
 <div class="card" id="nwAdm"><h2>發股市新聞 📰</h2><div class="sub" style="margin:0 0 8px">利多／利空會讓那檔股票接下來偏漲或偏跌（約 5%）。發出去不能刪，會永久保留。</div><select id="nwSt" style="width:100%;margin-bottom:8px"></select><input id="nwTx" maxlength="40" placeholder="新聞標題（最多 40 字）" style="width:100%;margin-bottom:8px"><textarea id="nwBd" maxlength="300" rows="3" placeholder="完整內文（選填，點進新聞才看得到，最多 300 字）" style="width:100%;margin-bottom:8px"></textarea><div class="inv-row"><button class="p" data-nw="1">利多 📈</button><button data-nw="-1">利空 📉</button><button data-nw="0">只是八卦</button></div><div class="sub" id="nwMsg" style="min-height:16px;margin:6px 0 0"></div></div>
 <div class="card" id="invAdm"><h2>他的投資帳戶 💹</h2><div class="sub" id="invAdmBody" style="margin:0">讀取中…</div></div>
 <div class="card" id="adminCards" hidden><h2>他的卡冊 🃏</h2><div id="adminCardsBody"></div><details style="margin-top:10px"><summary>進階設定（小心使用）</summary><div style="margin-top:8px">
@@ -692,29 +688,6 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
   $('wheelNew').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addOpt()}});
   $('wheelReset').addEventListener('click',function(){if(spinning)return;opts=DEF.slice();saveOpts()});
 
-  /* ---------- 每日一問 ---------- */
-  function lockAsk(){var b=$('askBtn');b.disabled=true;b.textContent='明天再問 🌙';$('askText').disabled=true}
-  if(get('ask')===todayKey())lockAsk();
-  $('askBtn').addEventListener('click',function(){
-    var q=$('askText').value.trim(),msg=$('askMsg');
-    if(!q){msg.textContent='先寫下你想問的問題喔';return}
-    if(get('ask')===todayKey()){lockAsk();return}
-    var text='【小朋友的集點卡・每日一問】\n'+q;
-    function done(m){set('ask',todayKey());msg.textContent=m;lockAsk()}
-    function copy(){
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){done('已複製！貼給苑均就好 💌')},function(){msg.textContent='複製失敗，請自己複製上面的字，傳給苑均'});
-      }else{msg.textContent='這個瀏覽器不能自動傳送，請自己複製上面的字，傳給苑均'}
-    }
-    function fallback(){
-      if(navigator.share){navigator.share({text:text}).then(function(){done('已送出！等苑均回答 💌')}).catch(function(e){if(!e||e.name!=='AbortError')copy()})}
-      else copy();
-    }
-    if(window.sendQuestion){
-      $('askBtn').disabled=true;msg.textContent='送出中…';
-      window.sendQuestion(q).then(function(){done('已送出！苑均登入就會看到 💌')}).catch(function(){$('askBtn').disabled=false;msg.textContent='送出失敗，請檢查網路後再試一次'});
-    }else msg.textContent='還在載入，請稍等一下再按送出';
-  });
 })();
 </script>
 <script type="module">
@@ -952,7 +925,7 @@ document.addEventListener('click',e=>{
 const ADV_DEF=['🍜 泡麵：一起去買你想吃的','🍫 巧克力：你最喜歡的','📱 手機保護貼：換新的','🎰 刮刮樂一張：刮開看看運氣','🃏 寶可夢卡包五包：一起去買','🖼️ 專屬畫像：我畫你','📷 拍立得照片：我們的合照','🎁 小禮物券：自己挑想要的禮物','🎅 聖誕禮物：聖誕快樂！','👑 我：聖誕節的禮物是我'];
 const ADV_MSG=['一起去買你想吃的泡麵吧，不然笨蛋小狗不會煮飯沒宵夜吃。','你最喜歡的。','去換掉你的手機膜啦⋯','中大獎要分喔','找時間再去買五包（我忘記在哪了所以你得陪我去買！）\n期末考第一天 加油喔寶貝 你會歐趴的','我畫你 這次是認真的\n期末考第二天 今天是我的痛苦日','總覺得情侶需要這種東西 之後我們用一堆照片吧\n期末考第三天 加油剩一天！','小禮物卷 自己挑想要什麼禮物 但不能比大禮貴 不然大禮就不大禮了\n最後一天！要解脫囉','聖誕快樂！','今天有我喔❤️恭喜寶貝度過這個學期了 下學期還會有我陪你'];
 const ADV_INTRO='我很喜歡聖誕節，所以做了這個給你，希望你也可以體驗到聖誕節的快樂，我愛你喔。\n開始倒數囉，每一格都是我想給你的小東西。';
-const ADV_U=[1,8,15,20,21,22,23,24];
+const ADV_U=[1,8,14,20,21,22,23,24];
 const advOrder=[1,2,3,4,5,6,7,8,26];
 function advList(){const a=Array.isArray(S.adv)?S.adv:[];return Array.from({length:10},(_,i)=>(a[i]&&String(a[i]).trim())||ADV_DEF[i])}
 function advDay(){const t=new Date(Date.now()+8*36e5),m=t.getUTCMonth()+1,y=t.getUTCFullYear(),d=t.getUTCDate();if(y>2026||(y===2026&&m===12&&d>=25))return 25;if(y===2026&&m===12)return d;return 0}
@@ -989,12 +962,12 @@ document.addEventListener('click',e=>{
   if(e.target.id==='advSave'&&admin){const ls=$('advTx').value.split('\n').map(x=>x.trim().slice(0,60));while(ls.length<10)ls.push('');const ms=($('advMs').value||'').split(/\n\s*\n/).map(x=>x.trim().slice(0,300));while(ms.length<10)ms.push('');commit({adv:ls.slice(0,10),advm:ms.slice(0,10),advi:($('advIn').value||'').trim().slice(0,400)});$('advSaveMsg').textContent='已儲存 ✓'}
 });
 
-let moodSel=null;
+let moodSel=null,authReady=false;
 const MOODS=[['😊','開心'],['🥰','被愛'],['😎','很棒'],['😴','好累'],['🥺','想你'],['😢','難過'],['😤','生氣'],['🤒','不舒服']];
 const twd=o=>{const t=new Date(Date.now()+8*36e5-o*864e5);return t.getUTCFullYear()+'-'+(t.getUTCMonth()+1)+'-'+t.getUTCDate()};
 const moodGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 function renderMood(){
-  const c=$('moodCard');if(!c)return;c.hidden=!!admin;if(admin)return;
+  const c=$('moodCard');if(!c)return;if(!authReady||admin){c.hidden=true;return}c.hidden=false;
   const st=moodGet('mood'),h=moodGet('moodh')||[],done=st&&st.d===twd(0);
   const sig=JSON.stringify([done?st:null,moodSel,h.length]);if(c.dataset.sig===sig)return;c.dataset.sig=sig;
   const wk=['日','一','二','三','四','五','六'];
@@ -1546,7 +1519,7 @@ document.addEventListener('click',e=>{
   if(b&&admin)deleteDoc(doc(db,'inbox',b.dataset.inbox)).catch(()=>{$('msg').textContent='刪除失敗，請再試一次'});
 });
 onAuthStateChanged(auth,u=>{
-  admin=!!u;
+  admin=!!u;authReady=true;
   if(inboxOff){inboxOff();inboxOff=null}
   inbox=[];
   if(admin)inboxOff=onSnapshot(query(collection(db,'inbox'),orderBy('t','desc'),limit(30)),snap=>{inbox=snap.docs.map(d=>({id:d.id,...d.data()}));processAns();renderInbox()},()=>{});
