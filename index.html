@@ -399,10 +399,10 @@ textarea{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px
 <div id="skClaim"></div>
 </div>
 <div class="card" id="carolCard" data-ep="carol" hidden>
-<h3 style="margin:4px 0">聖誕歌記憶 🔔</h3><p class="sub">先聽一段「Jingle Bells」，再照順序按出來。每一輪多一個音，記住一輪 +1 點，最多 10 點。每天只能玩一次，12/25 前限定。</p>
+<h3 style="margin:4px 0">聖誕歌記憶 🔔</h3><p class="sub">先聽一段鈴聲旋律，再照順序按出來。旋律和節奏每次都不一樣。每一輪多一個音，記住一輪 +1 點，最多 10 點。每天只能玩一次，12/25 前限定。</p>
 <div class="sub" id="crInfo" style="text-align:center;margin-bottom:6px"></div>
 <div class="cpads" id="crPads"></div>
-<div class="prizebox" id="crMsg" aria-live="polite" style="min-height:44px">按「開始」，先聽聖誕歌</div>
+<div class="prizebox" id="crMsg" aria-live="polite" style="min-height:44px">按「開始」，先聽旋律</div>
 <div class="inv-row"><button class="p" id="crStart" style="flex:1">開始</button><button id="crSnd" aria-label="聲音" style="padding:0 16px">🔊</button></div>
 <div id="crClaim"></div>
 </div>
@@ -1786,7 +1786,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 (function(){
   var $=function(i){return document.getElementById(i)};
   function td(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-  var FISH=[['🐟','小魚',36,1],['🐠','熱帶魚',25,1],['🦐','小蝦',14,2],['🐡','河豚',8,2],['🦀','螃蟹',6,2],['🦑','魷魚',5,3],['🐙','章魚',3,3],['🐬','海豚',2,4],['🦈','鯊魚',.8,4],['🐳','鯨魚',.2,5]],MAX=5;
+  var FISH=[['🐟','小魚',31,1],['🐠','熱帶魚',25,1],['🦐','小蝦',14,2],['🐡','河豚',8,2],['🦀','螃蟹',6,2],['🦑','魷魚',6,3],['🐙','章魚',4.5,3],['🐬','海豚',3.5,4],['🦈','鯊魚',1.5,4],['🐳','鯨魚',.5,5]],MAX=5;
   function load(k,def){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v||def}catch(e){return def}}
   function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function used(){var s=load('fishst',null);return s&&s.d===td()?s.n:0}
@@ -1811,7 +1811,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
     if(phase===0){
       if(used()>=MAX)return;
       save('fishst',{d:td(),n:used()+1});
-      zw=.2+Math.random()*.06;zs=.05+Math.random()*(.9-zw);sp=.9+Math.random()*.9;
+      zw=.3+Math.random()*.08;zs=.05+Math.random()*(.9-zw);sp=.75+Math.random()*.65;
       $('fsZone').style.left=(zs*100)+'%';$('fsZone').style.width=(zw*100)+'%';
       phase=1;t0=0;$('fsBtn').textContent='拉！';msg('🎣','有魚在咬餌…抓準時機！');scene(true);
       raf=requestAnimationFrame(frame);
@@ -2043,7 +2043,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   /* ===== 聖誕歌記憶 ===== */
   (function(){
     var pads=$('crPads');if(!pads)return;
-    var MEL=[2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,2,1,1,2,1,4],FQ=[523.25,587.33,659.25,698.46,783.99],IC=['🎄','🎁','⭐','🔔','❄️'],CL=['#d9534f','#4aa96c','#e0a21a','#4a7bd0','#d36ea8'];
+    var MEL=[],GAP=[],FQ=[523.25,587.33,659.25,698.46,783.99],IC=['🎄','🎁','⭐','🔔','❄️'],CL=['#d9534f','#4aa96c','#e0a21a','#4a7bd0','#d36ea8'];
     var run=false,round=0,seq=[],idx=0,can=false,final=-1,snd=true,ac=null,tm=[];
     pads.innerHTML=IC.map(function(ic,i){return '<button class="cpad" data-n="'+i+'" style="background:'+CL[i]+'" aria-label="音'+(i+1)+'" disabled>'+ic+'</button>'}).join('');
     function played(){return get('crplay')===td()}
@@ -2055,14 +2055,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
     function info(){$('crInfo').textContent=run?'第 '+round+' 輪':(final>=0?'今天記住了 '+final+' 輪':'')}
     function claimUI(){claimBox($('crClaim'),'🎮 聖誕歌｜'+final+'輪',Math.min(10,final),final,run)}
     function lockBtn(){var b=$('crStart');if(!season()){b.disabled=true;b.textContent='聖誕限定，12/1～12/25 🎄'}else if(played()&&!run){b.disabled=true;b.textContent='今天玩過了，明天再來 🌙'}else if(!run){b.disabled=false;b.textContent='開始'}}
-    function play(){setCan(false);seq=MEL.slice(0,round+2);msg('先聽～');info();seq.forEach(function(n,i){later(function(){lit(n)},700+i*460)});later(function(){idx=0;msg('換你了！照順序按');setCan(true)},700+seq.length*460+200)}
+    function gen(){MEL=[];GAP=[];var G=[300,380,460,560,700],last=-1,rep=0;for(var i=0;i<12;i++){var n;do{n=Math.floor(Math.random()*5)}while(n===last&&rep>=1);rep=n===last?rep+1:0;last=n;MEL.push(n);GAP.push(G[Math.floor(Math.random()*G.length)])}}
+    function play(){setCan(false);seq=MEL.slice(0,round+2);msg('先聽～');info();var at=700;seq.forEach(function(n,i){(function(t){later(function(){lit(n)},t)})(at);at+=GAP[i]});later(function(){idx=0;msg('換你了！照順序按');setCan(true)},at+200)}
     function over(ok){run=false;setCan(false);final=ok;put('crscore',JSON.stringify({d:td(),s:final}));msg(final>=10?'整首都記住了！🎉':'記住了 '+final+' 輪，好棒 💕');info();lockBtn();claimUI()}
     pads.addEventListener('click',function(e){
       var b=e.target.closest('.cpad');if(!b||!can||!run)return;var n=+b.dataset.n;lit(n);
       if(n!==seq[idx]){over(round-1);return}
       idx++;if(idx>=seq.length){setCan(false);if(round>=10){over(10);return}msg('答對了！下一輪 🎶');round++;later(play,900)}});
     $('crStart').addEventListener('click',function(){
-      if(run||played()||!season())return;put('crplay',td());run=true;round=1;final=-1;tm.forEach(clearTimeout);tm=[];
+      if(run||played()||!season())return;put('crplay',td());run=true;round=1;final=-1;gen();tm.forEach(clearTimeout);tm=[];
       $('crStart').disabled=true;$('crStart').textContent='進行中…';claimUI();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume()}catch(e){}play()});
     $('crSnd').addEventListener('click',function(){snd=!snd;this.textContent=snd?'🔊':'🔇'});
     try{var sv=JSON.parse(get('crscore')||'null');if(sv&&sv.d===td()){final=sv.s;msg('今天記住了 '+final+' 輪')}}catch(e){}
