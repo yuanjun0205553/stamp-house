@@ -1473,6 +1473,19 @@ document.addEventListener('click',e=>{
       setDoc(invRef,{cash:increment(-X),at:Date.now()},{merge:true}).then(()=>{adjust(X,'💹 投資帳戶提領');deleteDoc(doc(db,'inbox',x.id)).catch(()=>{})}).catch(()=>alert('提領失敗'))}
   }
 });
+const tkBusy=new Set();
+function processTasks(){
+  if(!admin||!window.seasonReady)return;
+  inbox.slice().reverse().forEach(x=>{
+    if(x.k!=='task'||tkBusy.has(x.id))return;
+    const n=String(x.n||'');
+    if(/^(💹|🎰)/.test(n)||n.indexOf('拍照')>=0)return;
+    const rd=rewardFor(n);if(!(rd>0))return;
+    tkBusy.add(x.id);
+    if(!doneState(n))adjust(rd,n,n.startsWith('🎁')?n:baseOf(n));
+    deleteDoc(doc(db,'inbox',x.id)).catch(()=>{});
+  });
+}
 const ansBusy=new Set();
 function processAns(){
   if(!admin||!window.seasonReady)return;
@@ -1538,7 +1551,7 @@ onAuthStateChanged(auth,u=>{
   admin=!!u;authReady=true;
   if(inboxOff){inboxOff();inboxOff=null}
   inbox=[];
-  if(admin)inboxOff=onSnapshot(query(collection(db,'inbox'),orderBy('t','desc'),limit(30)),snap=>{inbox=snap.docs.map(d=>({id:d.id,...d.data()}));processAns();renderInbox()},()=>{});
+  if(admin)inboxOff=onSnapshot(query(collection(db,'inbox'),orderBy('t','desc'),limit(30)),snap=>{inbox=snap.docs.map(d=>({id:d.id,...d.data()}));processAns();processTasks();renderInbox()},()=>{});
   if(cdOff){cdOff();cdOff=null}
   CD=null;
   if(admin){try{localStorage.setItem('isAdminDev','1')}catch(e){}cdOff=onSnapshot(doc(db,'cards','main'),sn=>{CD=sn.exists()?sn.data():null;renderAdminCards()},()=>{})}
@@ -1549,7 +1562,7 @@ onSnapshot(ref,s=>{
   clearTimeout(t);$('msg').textContent='';
   if(s.exists()){const v=s.data();S={points:v.points||0,log:v.log||[],done:v.done||{},gifts:v.gifts||[],qa:v.qa||[],quiz:v.quiz||[],quizLog:v.quizLog||[],anniv:v.anniv||'2026-9-25',streak:v.streak||null,season:v.season||1,drawReset:v.drawReset||0,qzReset:v.qzReset||0,adv:v.adv||[],advm:v.advm||[],advi:v.advi||''}}
   window.seasonReady=true;
-  render();processAns();if(!window.arcLoaded){window.arcLoaded=1;loadArc()}else trimArc();
+  render();processAns();processTasks();if(!window.arcLoaded){window.arcLoaded=1;loadArc()}else trimArc();
 },()=>{clearTimeout(t);$('msg').textContent='讀取失敗，請檢查網路或 Firebase 設定'});
 document.querySelectorAll('.nt').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.nt').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
